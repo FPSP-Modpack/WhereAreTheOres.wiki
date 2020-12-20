@@ -1,0 +1,10 @@
+The configuration file can be found at `./config/NEI/wherearetheores.json` in the modpack directory. You can edit it with your favorite text-editor. When you first start the game it should look like this:
+
+![](https://cdn.discordapp.com/attachments/668148202096033812/790037839009415188/unknown.png)
+
+So what does this mean?
+
+ - `"ores": {...}` holds all the different recipes. When it's removed, none of the recipes will work.
+ - `"oreCoal": {...}` is one recipe object. You can make a list of them to register multiple recipes. It's identified by a String which is also used to determine, for which ores this recipe is. You can use either an oreDictionary entry (like in the basic config), or a list of items. In the later case, you have to prefix `[`, so that the mod knows, that this is not an oreDictionary entry. If you want to have multiple item names as identifier, you have to sepperate them with a semicolon (`;`). Valid item names are: `itemName` (only for Minecraft items), `itemName:meta` (only for Minecraft items), `modID:itemName` and `modID:itemName:meta`. Example: `"[minecraft:apple;coal:0;coal:1;minecraft:dye:4"` will register the recipe for Apples, Coal, Charcoal and Lapis Lazuli. **Important:** each item may only be referenced once!
+ - `"Overworld": [...]` is one line on the recipe screen. It is intended for the dimension but you can put anything here, like e.g. the biome. The value is a String Array. Each entry is one line in the tooltip, which will be displayed when hovering over the dimension name. If you leave it empty, no tooltip will be displayed. These lines are intended for details about the ore's generation behaviour but, again, you can put anything you want there.
+Both the dimension name and details support [unicode symbols](https://unicode-table.com/en/) and Minecraft [formatting codes](https://minecraft.gamepedia.com/Formatting_codes).
